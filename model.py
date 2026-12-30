@@ -41,8 +41,11 @@ def sample_input_features(key, batch_size, num_features):
     norm_mat = sample_normal_matrix(key, (batch_size,num_features))
     return norm_mat
 
-# Step 5 - assign_class_labels (not yet solved)
-# TODO: implement
+# Step 5 - assign_class_labels
+def assign_class_labels(inputs, num_classes):
+    # TODO: return an int32 label per row using the first num_classes feature columns.
+    sliced = inputs[:,:num_classes].argmax(axis=-1)
+    return sliced
 
 # Step 6 - one_hot_encode_labels (not yet solved)
 # TODO: implement
