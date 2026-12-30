@@ -93,8 +93,14 @@ def relu_activation(x):
     f = lambda a: jnp.maximum(0,a)
     return jax.vmap(f,in_axes=0)(x)
 
-# Step 11 - softmax_probabilities (not yet solved)
-# TODO: implement
+# Step 11 - softmax_probabilities
+import jax.numpy as jnp
+
+def softmax_probabilities(logits):
+    # TODO: convert logits into a numerically stable softmax along the last axis
+    logits = logits - jnp.max(logits)
+    exp_logits = jnp.exp(logits)
+    return exp_logits/jnp.sum(exp_logits,axis=-1,keepdims=True)
 
 # Step 12 - mlp_forward (not yet solved)
 # TODO: implement
