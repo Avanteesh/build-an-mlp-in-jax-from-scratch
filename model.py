@@ -47,8 +47,14 @@ def assign_class_labels(inputs, num_classes):
     sliced = inputs[:,:num_classes].argmax(axis=-1)
     return sliced
 
-# Step 6 - one_hot_encode_labels (not yet solved)
-# TODO: implement
+# Step 6 - one_hot_encode_labels
+def one_hot_encode_labels(labels, num_classes):
+    # TODO: Convert a 1-D array of integer class indices into a 2-D one-hot matrix of shape (batch, num_classes).
+    result = jax.numpy.zeros((labels.shape[0], num_classes))
+    for i in range(labels.shape[0]):
+        label = labels[i]
+        result = result.at[i, label].set(1.0)
+    return result
 
 # Step 7 - init_linear_layer (not yet solved)
 # TODO: implement
