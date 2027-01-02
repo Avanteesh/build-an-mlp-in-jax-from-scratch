@@ -165,8 +165,16 @@ def sgd_update_params(params, grads, lr):
         new_param.append({"W": param['W'] -  lr*grad['W'], "b": param['b'] - lr*grad['b']})
     return new_param
 
-# Step 19 - training_step (not yet solved)
-# TODO: implement
+# Step 19 - training_step
+import jax
+import jax.numpy as jnp
+
+def training_step(params, x, one_hot_targets, learning_rate):
+    # TODO: compute current loss + grads via the upstream helpers, then SGD-update params.
+    criterion = loss_fn_of_params(params, x, one_hot_targets)
+    grads = compute_param_grads(params, x, one_hot_targets)
+    updated = sgd_update_params(params, grads, learning_rate)
+    return updated, criterion
 
 # Step 20 - train_mlp (not yet solved)
 # TODO: implement
