@@ -176,8 +176,14 @@ def training_step(params, x, one_hot_targets, learning_rate):
     updated = sgd_update_params(params, grads, learning_rate)
     return updated, criterion
 
-# Step 20 - train_mlp (not yet solved)
-# TODO: implement
+# Step 20 - train_mlp
+def train_mlp(params, x, one_hot_targets, learning_rate, num_epochs):
+    """Run num_epochs full-batch SGD updates and return the final params."""
+    # TODO: run num_epochs full-batch SGD updates via training_step and return final params
+    up_param = params.copy()
+    for epoch in range(num_epochs):
+        up_param, _ = training_step(up_param, x, one_hot_targets, learning_rate)
+    return up_param
 
 # Step 21 - predict_classes (not yet solved)
 # TODO: implement
