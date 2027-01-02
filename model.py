@@ -185,6 +185,10 @@ def train_mlp(params, x, one_hot_targets, learning_rate, num_epochs):
         up_param, _ = training_step(up_param, x, one_hot_targets, learning_rate)
     return up_param
 
-# Step 21 - predict_classes (not yet solved)
-# TODO: implement
+# Step 21 - predict_classes
+def predict_classes(params, x):
+    # TODO: run mlp_forward on x and return the argmax class index per row
+    logit = mlp_forward(params, x)
+    y_pred = jnp.argmax(logit, axis=-1)
+    return y_pred
 
